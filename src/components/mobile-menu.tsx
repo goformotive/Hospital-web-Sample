@@ -2,26 +2,39 @@
 
 import { useRef, type ReactNode } from "react";
 
-// Native <details> opens without JavaScript; the handler only closes it after a link is tapped.
+// A native popover: the browser handles Escape and focus. Script only closes it after a link is tapped.
 export function MobileMenu({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDetailsElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
 
   return (
-    <details ref={ref} className="md:hidden">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center rounded-md border border-line px-4 font-medium [&::-webkit-details-marker]:hidden">
-        Menu
-      </summary>
-      <nav
-        aria-label="Mobile"
-        className="absolute inset-x-0 top-full border-b border-line bg-background px-2 py-2 shadow-lg"
+    <div className="lg:hidden">
+      <button type="button" popoverTarget="menu" aria-label="Open menu" className="-mr-2 grid size-12 place-items-center">
+        <svg aria-hidden viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="2.75">
+          <path d="M2 8h20M2 16h20" />
+        </svg>
+      </button>
+      <div
+        ref={menu}
+        id="menu"
+        popover="auto"
+        className="menu"
         onClick={(event) => {
-          if ((event.target as Element).closest("a")) {
-            ref.current?.removeAttribute("open");
-          }
+          if ((event.target as Element).closest("a")) menu.current?.hidePopover();
         }}
       >
+        <button
+          type="button"
+          popoverTarget="menu"
+          popoverTargetAction="hide"
+          aria-label="Close menu"
+          className="mr-2 mt-3 grid size-12 shrink-0 place-items-center self-end"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="2.75">
+            <path d="m4 4 16 16M20 4 4 20" />
+          </svg>
+        </button>
         {children}
-      </nav>
-    </details>
+      </div>
+    </div>
   );
 }

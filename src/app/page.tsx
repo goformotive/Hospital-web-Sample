@@ -1,86 +1,62 @@
+import { Badges } from "@/components/badges";
+import { BoxHero } from "@/components/box-hero";
+import { Lift } from "@/components/lift";
+import { PillPack } from "@/components/pill-pack";
+import { PulseLine } from "@/components/pulse-line";
+import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { departments, site, visitSteps } from "@/lib/site";
+import { Words } from "@/components/words";
+import { Wristband } from "@/components/wristband";
 
-const contact = [
-  { label: "Phone", value: site.phone },
-  { label: "Email", value: site.email },
-  { label: "Address", value: site.address },
-];
+const headingClass = "text-[clamp(1.9rem,6vw,4.5rem)] font-bold leading-none tracking-[-0.03em]";
 
 export default function Home() {
   return (
-    <>
+    <div id="top">
       <SiteHeader />
-      <main id="top" className="flex-1">
-        <section className="bg-surface">
-          <div className="container-page py-14 md:py-20 lg:py-28">
-            <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-balance md:text-5xl lg:text-6xl">
-              Care for you and your family, close to home
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted">
-              Find the right department, prepare for your visit and get in touch
-              with our team.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#contact"
-                className="flex min-h-12 items-center justify-center rounded-lg bg-brand px-6 font-semibold text-on-brand hover:opacity-90"
-              >
-                Contact us
-              </a>
-              <a
-                href="#departments"
-                className="flex min-h-12 items-center justify-center rounded-lg border border-line bg-background px-6 font-semibold hover:border-brand"
-              >
-                View departments
-              </a>
+      <main>
+        <BoxHero />
+
+        <section id="departments" className="bg-green py-16 text-white lg:py-14">
+          <div className="page">
+            <h2 className="sr-only">Departments</h2>
+            <Lift />
+          </div>
+        </section>
+
+        <section id="doctors" className="overflow-x-clip bg-white pt-14 lg:pt-16">
+          <div className="page pb-10 lg:pb-16">
+            <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 lg:mb-10">
+              <h2 className={headingClass}><Words>Who you will meet</Words></h2>
+              <p className="glide text-lg [--d:350ms]">Turn a badge over for clinic times.</p>
             </div>
+            <Badges />
           </div>
         </section>
 
-        <section id="departments" className="container-page py-14 lg:py-20">
-          <h2 className="text-3xl font-bold tracking-tight">Departments</h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {departments.map((item) => (
-              <li key={item.name} className="rounded-xl border border-line p-6">
-                <h3 className="text-lg font-semibold">{item.name}</h3>
-                <p className="mt-2 text-muted">{item.text}</p>
-              </li>
-            ))}
-          </ul>
+        <section id="services" className="overflow-x-clip bg-pink py-14 lg:py-12">
+          <PulseLine headingClass={headingClass} />
         </section>
 
-        <section id="visit" className="below-fold bg-surface">
-          <div className="container-page py-14 lg:py-20">
-            <h2 className="text-3xl font-bold tracking-tight">Your visit</h2>
-            <ol className="mt-8 grid gap-8 md:grid-cols-3">
-              {visitSteps.map((step, index) => (
-                <li key={step.title}>
-                  <h3 className="text-lg font-semibold">
-                    <span className="text-brand">{index + 1}.</span> {step.title}
-                  </h3>
-                  <p className="mt-2 text-muted">{step.text}</p>
-                </li>
-              ))}
-            </ol>
+        <section id="questions" className="overflow-clip bg-green py-16 text-white lg:py-24">
+          <div className="page">
+            <h2 data-reveal className={`${headingClass} mb-10 lg:mb-14`}>
+              <Words>Good to know</Words>
+            </h2>
+            <PillPack />
           </div>
         </section>
 
-        <section id="contact" className="below-fold container-page py-14 lg:py-20">
-          <h2 className="text-3xl font-bold tracking-tight">Contact</h2>
-          <dl className="mt-8 grid gap-6 sm:grid-cols-3">
-            {contact.map((item) => (
-              <div key={item.label}>
-                <dt className="text-muted">{item.label}</dt>
-                <dd className="mt-1 text-lg font-semibold">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
+        <section id="contact" className="overflow-x-clip bg-white py-16 lg:py-24">
+          <h2 data-reveal className={`page mb-10 ${headingClass}`}>
+            <Words>Keep this with you</Words>
+          </h2>
+          <Wristband />
         </section>
       </main>
-      <footer className="border-t border-line">
-        <p className="container-page py-6 text-muted">{site.name}</p>
-      </footer>
-    </>
+      <SiteFooter />
+      <RevealOnScroll />
+    </div>
   );
 }

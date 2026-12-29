@@ -1,65 +1,876 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light dark;
-  --background: #ffffff;
-  --foreground: #12262a;
-  --surface: #eef6f6;
-  --muted: #4b6166;
-  --line: #d3e0e1;
-  --brand: #0b6b74;
-  --on-brand: #ffffff;
+/* The whole site uses three colours: pink, surgical green and white. */
+@theme {
+  --color-pink: #ffb3cc;
+  --color-green: #00573d;
+  --color-white: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1517;
-    --foreground: #e8f1f2;
-    --surface: #122124;
-    --muted: #a3b7ba;
-    --line: #28393d;
-    --brand: #6fd0d8;
-    --on-brand: #06282c;
-  }
-}
-
-/* System fonts: nothing to download, so text paints immediately. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-muted: var(--muted);
-  --color-line: var(--line);
-  --color-brand: var(--brand);
-  --color-on-brand: var(--on-brand);
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    scroll-padding-top: 5rem;
+    color-scheme: light;
+    background: var(--color-white);
+    color: var(--color-green);
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
   }
 
-  body {
-    background: var(--background);
-    color: var(--foreground);
+  ::selection {
+    background: var(--color-green);
+    color: var(--color-pink);
   }
 
   :focus-visible {
-    outline: 3px solid var(--brand);
-    outline-offset: 2px;
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
   }
 }
 
-@utility container-page {
-  width: 100%;
-  max-width: 72rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 2rem);
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding-inline: clamp(1.1rem, 5vw, 1.6rem);
+    white-space: nowrap;
+    font-size: 1.125rem;
+    font-weight: 700;
+    transition: transform 160ms;
+  }
+
+  .button:active {
+    transform: scale(0.96);
+  }
+
+  .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 2px;
+  }
+
+  .nav-link:hover {
+    text-decoration-line: underline;
+  }
+
+  /* ---- Text reveal ----
+     Words rise from behind a clean edge; smaller text glides in. --d delays an element.
+     Inside [data-reveal] both wait until RevealOnScroll marks the block as shown. */
+  .word {
+    display: inline-block;
+    overflow: clip;
+    margin: -0.14em -0.06em -0.22em;
+    padding: 0.14em 0.06em 0.22em;
+  }
+
+  .word > span {
+    display: inline-block;
+    transform-origin: 0 100%;
+  }
+
+  /* ---- Header ---- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    flex-direction: column;
+    background: var(--color-green);
+    color: var(--color-white);
+    clip-path: circle(0 at calc(100% - 2.5rem) 2.25rem);
+    transition: clip-path 420ms cubic-bezier(0.6, 0, 0.2, 1), overlay 420ms allow-discrete, display 420ms allow-discrete;
+  }
+
+  .menu:popover-open {
+    display: flex;
+    clip-path: circle(150% at calc(100% - 2.5rem) 2.25rem);
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      clip-path: circle(0 at calc(100% - 2.5rem) 2.25rem);
+    }
+  }
+
+  /* ---- Hero: a first-aid box, opened flat into a cross ----
+     Each flap is hinged on the edge it shares with the centre. */
+  .box {
+    display: grid;
+    grid-template: minmax(9.5rem, 1fr) auto auto / 1fr 2.7fr 1fr;
+    min-height: calc(100svh - 4.5rem);
+    overflow: clip;
+    background: var(--color-pink);
+    perspective: 1800px;
+    view-timeline: --box block;
+  }
+
+  .box-centre {
+    display: flex;
+    grid-area: 2 / 2;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--color-green);
+    padding: 1.5rem 1.25rem;
+    color: var(--color-white);
+  }
+
+  .flap {
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .flap-top {
+    --closed: rotateX(-176deg);
+    --fold: x -150deg;
+    z-index: 3; /* The lid: on top when closed, first to open. */
+    grid-area: 1 / 2;
+    transform-origin: 50% 100%;
+  }
+
+  .flap-left {
+    --closed: rotateY(177deg);
+    --fold: y 150deg;
+    z-index: 2;
+    grid-area: 2 / 1;
+    transform-origin: 100% 50%;
+  }
+
+  .flap-right {
+    --closed: rotateY(-178deg);
+    --fold: y -150deg;
+    z-index: 1;
+    grid-area: 2 / 3;
+    transform-origin: 0 50%;
+  }
+
+  .flap-bottom {
+    --closed: rotateX(179deg);
+    --fold: x 150deg;
+    grid-area: 3 / 2;
+    transform-origin: 50% 0;
+  }
+
+  .flap-face,
+  .flap-back {
+    backface-visibility: hidden;
+  }
+
+  .flap-face {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+  }
+
+  .flap-back {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--color-green);
+    background: var(--color-white);
+  }
+
+  .flap-top .flap-back,
+  .flap-bottom .flap-back {
+    transform: rotateX(180deg);
+  }
+
+  .flap-left .flap-back,
+  .flap-right .flap-back {
+    transform: rotateY(180deg);
+  }
+
+  @media (min-width: 48rem) {
+    .box {
+      grid-template: minmax(10rem, 1fr) auto auto / 1fr 1.5fr 1fr;
+    }
+
+    @media (orientation: portrait) {
+      .box {
+        grid-template-rows: 1fr 1.1fr auto;
+      }
+    }
+
+    .box-centre {
+      padding: 2rem 2.5rem 2.25rem;
+    }
+  }
+
+  /* ---- Staff badges: each hangs from the rail and swings about its hook ---- */
+  .badge-slot {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 2.75rem;
+  }
+
+  /* The rail, in front of the straps so they appear to loop over it. */
+  .badge-slot::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 0.9rem;
+    background: var(--color-green);
+  }
+
+  .badge {
+    display: flex;
+    width: min(100% - 0.75rem, 17.5rem);
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0;
+    transform: rotate(var(--swing, 0deg));
+    perspective: 1100px;
+  }
+
+  .badge-strap {
+    width: 7rem;
+    height: 6.25rem;
+    margin-bottom: -0.55rem;
+    flex-shrink: 0;
+  }
+
+  .badge-turn {
+    position: relative;
+    width: 100%;
+    min-height: 19rem;
+    flex: 1;
+    transform-style: preserve-3d;
+    transition: transform 800ms cubic-bezier(0.35, 1.35, 0.5, 1);
+  }
+
+  .badge-turn[data-turned="true"] {
+    transform: rotateY(180deg);
+  }
+
+  .badge-side {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.4rem;
+    backface-visibility: hidden;
+    background: var(--color-green);
+    color: var(--color-white);
+  }
+
+  /* The punched slot the clip goes through. */
+  .badge-side::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0.75rem;
+    left: calc(50% - 1.4rem);
+    width: 2.8rem;
+    height: 0.6rem;
+    border-radius: 1rem;
+    background: var(--color-white);
+  }
+
+  .badge-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background: var(--color-pink);
+    color: var(--color-green);
+  }
+
+  /* ---- Pill pack ---- */
+  .pack {
+    display: grid;
+    border-radius: 2rem;
+    background: var(--color-white);
+    color: var(--color-green);
+  }
+
+  .pill-cell {
+    position: relative;
+    padding: 1.1rem;
+  }
+
+  .pill-cell + .pill-cell {
+    border-top: 3px dashed var(--color-green);
+  }
+
+  .pill-answer {
+    display: grid;
+    min-height: 8.5rem;
+    place-content: center;
+    border: 3px solid var(--color-green);
+    border-radius: 999px;
+    padding: 0.75rem 2.25rem;
+    text-align: center;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .pill-answer > * {
+    transition: opacity 200ms 180ms, visibility 0s 180ms;
+  }
+
+  .pill-cell[data-open="false"] .pill-answer > * {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .pill-button {
+    position: absolute;
+    inset: 1.1rem;
+    border-radius: 999px;
+  }
+
+  .pill-button > span {
+    display: grid;
+    height: 100%;
+    place-content: center;
+    border: 3px solid var(--color-green);
+    border-radius: 999px;
+    padding-inline: 24% 9%;
+    /* Two halves of a capsule. */
+    background: linear-gradient(90deg, var(--color-green) 19%, var(--color-pink) 19%);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-wrap: balance;
+    transition: scale 140ms;
+  }
+
+  .pill-button:active > span {
+    scale: 0.95;
+  }
+
+  .pill-cell[data-open="true"] {
+    z-index: 1;
+  }
+
+  .pill-cell[data-open="true"] .pill-button > span {
+    visibility: hidden;
+  }
+
+  @media (min-width: 40rem) {
+    .pack {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pill-cell:nth-child(2) {
+      border-top: 0;
+    }
+
+    .pill-cell:nth-child(even) {
+      border-left: 3px dashed var(--color-green);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .pack {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pill-cell {
+      padding: 1.5rem;
+    }
+
+    .pill-button {
+      inset: 1.5rem;
+    }
+
+    .pill-cell:nth-child(3) {
+      border-top: 0;
+    }
+
+    .pill-cell:nth-child(n) {
+      border-left: 3px dashed var(--color-green);
+    }
+
+    .pill-cell:nth-child(3n + 1) {
+      border-left: 0;
+    }
+  }
+
+  /* ---- Services: a heartbeat line that draws each one ---- */
+  .trace {
+    display: block;
+    width: 100%;
+    height: min(64vw, clamp(11rem, 100svh - 29rem, 24rem));
+    margin-block: 1.25rem 1.75rem;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-green);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .trace-out,
+  .trace-pen {
+    display: none;
+  }
+
+  .trace-pen {
+    fill: var(--color-white);
+    offset-rotate: 0deg;
+  }
+
+  .service {
+    display: block;
+    width: 100%;
+    min-height: 3.75rem;
+    border-radius: 999px;
+    padding: 0.5rem clamp(0.6rem, 3.2vw, 1.75rem);
+    text-align: left;
+    line-height: 1.25;
+    transition: background-color 250ms, color 250ms;
+  }
+
+  .service strong {
+    display: block;
+    font-size: clamp(0.875rem, 4.3vw, 1.25rem);
+  }
+
+  .service span {
+    display: block;
+    font-size: clamp(0.85rem, 3.6vw, 1rem);
+  }
+
+  .service:hover {
+    background: var(--color-white);
+  }
+
+  .service[aria-pressed="true"] {
+    background: var(--color-green);
+    color: var(--color-white);
+  }
+
+  /* ---- Lift ---- */
+  .lift-display {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    width: clamp(4.25rem, 12vw, 9rem);
+    height: clamp(4.5rem, 9vw, 7rem);
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: var(--color-white);
+    color: var(--color-green);
+    font-size: clamp(3.25rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .lift-display svg {
+    position: absolute;
+    right: 0.12em;
+    width: 0.26em;
+  }
+
+  .lift-shaft {
+    position: relative;
+    height: clamp(17rem, 44svh, 38rem);
+    margin-top: 1.75rem;
+    overflow: clip;
+    border: 6px solid var(--color-white);
+    border-bottom-width: 0;
+  }
+
+  .lift-floors {
+    display: flex;
+    flex-direction: column;
+    height: 600%;
+    transition: transform 420ms linear;
+  }
+
+  .lift-door {
+    position: absolute;
+    inset-block: 0;
+    width: 50%;
+    background: var(--color-pink);
+    box-shadow: inset 0 0 0 1px var(--color-green);
+    /* The inner points cut a real window, so the floors show as they pass. */
+    clip-path: polygon(
+      evenodd,
+      0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      42% 14%, 42% 66%, 58% 66%, 58% 14%, 42% 14%
+    );
+    transition: transform 620ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  .lift-shaft[data-open="true"] .lift-door.left-0 {
+    transform: translateX(-96%);
+  }
+
+  .lift-shaft[data-open="true"] .lift-door.right-0 {
+    transform: translateX(96%);
+  }
+
+  .lift-button {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: clamp(0.4rem, 2.5vw, 0.75rem);
+    text-align: left;
+    font-size: clamp(0.95rem, 4.4vw, 1.0625rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .lift-button span {
+    position: relative;
+    display: grid;
+    width: clamp(2.5rem, 13vw, 3rem);
+    height: clamp(2.5rem, 13vw, 3rem);
+    flex-shrink: 0;
+    place-items: center;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    transition: background-color 160ms, color 160ms;
+  }
+
+  .lift-button:hover span {
+    background: var(--color-white);
+    color: var(--color-green);
+  }
+
+  .lift-button[aria-pressed="true"] span {
+    border-color: var(--color-pink);
+    background: var(--color-pink);
+    color: var(--color-green);
+  }
+
+  .lift-timer {
+    position: absolute;
+    inset: -0.55rem;
+    fill: none;
+    stroke: var(--color-white);
+    stroke-width: 3;
+    stroke-dasharray: 1;
+    transform: rotate(-90deg);
+    animation: lift-timer linear both;
+  }
+
+  .lift-timer[data-paused="true"],
+  [role="group"]:has(:focus-visible) .lift-timer {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lift-timer {
+      display: none;
+    }
+  }
+
+  /* ---- Wristband ---- */
+  .band-track {
+    overflow: clip;
+    view-timeline: --band block;
+  }
+
+  .band {
+    display: flex;
+    width: 95%;
+    flex-direction: column;
+    margin-inline: auto;
+    border-radius: 0 0 4rem 4rem;
+    background: var(--color-pink);
+  }
+
+  .band dl {
+    display: grid;
+    flex: 1;
+    gap: 1.75rem;
+    padding: 2.5rem 1.75rem 1.5rem;
+  }
+
+  .band dt {
+    margin-bottom: 0.2rem;
+  }
+
+  .band dd {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .band a {
+    white-space: nowrap;
+    text-underline-offset: 0.2em;
+  }
+
+  .band a:hover {
+    text-decoration: underline;
+  }
+
+  .band-holes {
+    height: 5.5rem;
+    background: radial-gradient(circle, var(--color-white) 0.55rem, transparent 0.6rem) center / 3.25rem 100% repeat-x;
+    width: 9.75rem;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 40rem) {
+    .band dl {
+      grid-template-columns: repeat(2, auto);
+    }
+
+    .lift-shaft {
+      height: clamp(17rem, 56svh, 38rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    /* Name, photo and floor buttons all fit on one screen below the header. */
+    .lift-shaft {
+      height: clamp(17rem, 100svh - 25.5rem, 38rem);
+    }
+
+    .band {
+      width: 96%;
+      min-height: 15rem;
+      flex-direction: row;
+      align-items: stretch;
+      margin-inline: 0;
+      border-radius: 0 7.5rem 7.5rem 0;
+    }
+
+    .band dl {
+      grid-template-columns: repeat(4, auto);
+      align-content: center;
+      justify-content: space-between;
+      padding: 2rem 1rem 2rem max(3rem, calc((100vw - 82rem) / 2 + 3rem));
+    }
+
+    .band-holes {
+      width: 7rem;
+      height: 9.75rem;
+      align-self: center;
+      margin: 0 1.5rem 0 1rem;
+      background-repeat: repeat-y;
+      background-size: 100% 3.25rem;
+    }
+  }
 }
 
-/* Skips rendering work for sections until they are near the screen. */
-@utility below-fold {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 24rem;
+@keyframes word-rise {
+  from {
+    transform: translateY(125%) rotate(5deg);
+  }
+}
+
+@keyframes glide {
+  from {
+    opacity: 0;
+    transform: translateY(0.9em);
+  }
+}
+
+/* Slightly past 1, so a round line cap does not show before the stroke starts. */
+@keyframes trace-in {
+  from {
+    stroke-dashoffset: 1.02;
+  }
+}
+
+@keyframes trace-out {
+  to {
+    stroke-dashoffset: -1.02;
+  }
+}
+
+@keyframes trace-pen {
+  0% {
+    offset-distance: 0%;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes lift-timer {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes unfold {
+  from {
+    transform: var(--closed);
+  }
+}
+
+@keyframes fold-up {
+  to {
+    rotate: var(--fold);
+  }
+}
+
+@keyframes pill-pop {
+  0% {
+    visibility: visible;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+  }
+  22% {
+    transform: scale(1.06, 0.92);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  100% {
+    visibility: visible;
+    transform: translateY(75vh) rotate(var(--tumble, 24deg));
+  }
+}
+
+@keyframes print-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes print-across {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word > span {
+    animation: word-rise 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 65ms);
+  }
+
+  .glide {
+    animation: glide 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  @media (scripting: enabled) {
+    [data-reveal]:not([data-shown]) :is(.word > span, .glide, .trace-in > *) {
+      animation-play-state: paused;
+    }
+  }
+
+  /* Answers glide in each time their capsule drops out. */
+  .pill-cell[data-open="false"] .pill-answer .glide {
+    animation: none;
+  }
+
+  /* The old drawing is pulled off along the line, then the pen draws the next one. */
+  .trace-out,
+  .trace-pen {
+    display: inline;
+  }
+
+  .trace-out path,
+  .trace-in path {
+    stroke-dasharray: 1 1.1;
+  }
+
+  .trace-out path {
+    animation: trace-out 550ms cubic-bezier(0.6, 0, 0.8, 0.6) both;
+  }
+
+  .trace-in path {
+    animation: trace-in 1700ms 450ms cubic-bezier(0.45, 0.1, 0.4, 1) both;
+  }
+
+  .trace-in .trace-detail {
+    animation-duration: 700ms;
+    animation-delay: 1750ms;
+  }
+
+  .trace-pen {
+    animation: trace-pen 1700ms 450ms cubic-bezier(0.45, 0.1, 0.4, 1) both;
+  }
+
+  .flap {
+    animation: unfold 1100ms cubic-bezier(0.5, 0, 0.15, 1) both;
+  }
+
+  /* Scrolling away closes the box again. */
+  @supports (animation-timeline: view()) {
+    .flap {
+      animation: unfold 1100ms cubic-bezier(0.5, 0, 0.15, 1) both, fold-up linear both;
+      animation-timeline: auto, --box;
+      animation-range: normal, exit 15% exit 100%;
+    }
+  }
+
+  .flap-left {
+    animation-delay: 260ms, 0s;
+  }
+
+  .flap-right {
+    animation-delay: 420ms, 0s;
+  }
+
+  .flap-bottom {
+    animation-delay: 640ms, 0s;
+  }
+
+  .pill-cell[data-open="true"] .pill-button > span {
+    animation: pill-pop 720ms;
+  }
+
+  .pill-cell:nth-child(even) {
+    --tumble: -31deg;
+  }
+
+  /* The band feeds out in small jerks, like a label printer, as you scroll. */
+  @supports (animation-timeline: view()) {
+    .band {
+      animation: print-down steps(16) both;
+      animation-timeline: --band;
+      animation-range: entry 15% entry 95%;
+    }
+
+    @media (min-width: 64rem) {
+      .band {
+        animation-name: print-across;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lift-floors,
+  .lift-door,
+  .badge-turn,
+  .menu {
+    transition: none;
+  }
 }
