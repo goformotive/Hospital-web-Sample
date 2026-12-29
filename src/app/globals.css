@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --foreground: #12262a;
+  --surface: #eef6f6;
+  --muted: #4b6166;
+  --line: #d3e0e1;
+  --brand: #0b6b74;
+  --on-brand: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1517;
+    --foreground: #e8f1f2;
+    --surface: #122124;
+    --muted: #a3b7ba;
+    --line: #28393d;
+    --brand: #6fd0d8;
+    --on-brand: #06282c;
+  }
+}
+
+/* System fonts: nothing to download, so text paints immediately. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+/* Skips rendering work for sections until they are near the screen. */
+@utility below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 24rem;
+}
