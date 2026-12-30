@@ -1,12 +1,10 @@
-import { site, telHref } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const vcard = [
   "BEGIN:VCARD",
   "VERSION:3.0",
   `FN:${site.name}`,
   `ORG:${site.name}`,
-  `TEL;TYPE=WORK:${site.bookingPhone}`,
-  `TEL;TYPE=WORK:${site.emergencyPhone}`,
   `EMAIL:${site.email}`,
   `ADR;TYPE=WORK:;;${site.address.join(" ")};;;;`,
   "END:VCARD",
@@ -19,16 +17,15 @@ export function Wristband() {
         <div className="band">
           <dl>
             <div className="glide" style={{ "--d": "150ms" } as React.CSSProperties}>
-              <dt>Emergency, 24 hours</dt>
-              <dd>
-                <a href={telHref(site.emergencyPhone)}>{site.emergencyPhone}</a>
-              </dd>
+              <dt>Emergency</dt>
+              <dd>Every day</dd>
+              <dd>24 hours</dd>
             </div>
             <div className="glide" style={{ "--d": "260ms" } as React.CSSProperties}>
-              <dt>Appointments</dt>
-              <dd>
-                <a href={telHref(site.bookingPhone)}>{site.bookingPhone}</a>
-              </dd>
+              <dt>Clinics open</dt>
+              {site.clinicHours.map((line) => (
+                <dd key={line}>{line}</dd>
+              ))}
             </div>
             <div className="glide" style={{ "--d": "370ms" } as React.CSSProperties}>
               <dt>Visiting</dt>

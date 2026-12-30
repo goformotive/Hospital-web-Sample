@@ -1,6 +1,6 @@
 import { Logo } from "@/components/logo";
 import { Words } from "@/components/words";
-import { directionsHref, floors, navLinks, site, telHref } from "@/lib/site";
+import { directionsHref, floors, navLinks, site } from "@/lib/site";
 
 const stagger = (index: number) => ({ "--d": `${120 + index * 60}ms` }) as React.CSSProperties;
 
@@ -72,17 +72,15 @@ export function SiteFooter() {
           </div>
           <div data-reveal>
             <h2 className="mb-2 font-bold text-pink">
-              <Words>Emergency, 24 hours</Words>
+              <Words>Emergency</Words>
             </h2>
-            <a href={telHref(site.emergencyPhone)} className="nav-link glide whitespace-nowrap text-2xl font-bold">
-              {site.emergencyPhone}
-            </a>
+            <p className="glide text-2xl font-bold">Open 24 hours</p>
             <h2 className="mb-2 mt-5 font-bold text-pink">
-              <Words>Appointments</Words>
+              <Words>Clinics</Words>
             </h2>
-            <a href={telHref(site.bookingPhone)} className="nav-link glide whitespace-nowrap text-2xl font-bold">
-              {site.bookingPhone}
-            </a>
+            {site.clinicHours.map((line) => (
+              <p key={line} className="glide text-2xl font-bold">{line}</p>
+            ))}
             <a href={`mailto:${site.email}`} className="nav-link glide mt-2 flex">
               {site.email}
             </a>
@@ -90,7 +88,8 @@ export function SiteFooter() {
         </div>
         <div data-reveal className="page flex flex-wrap justify-between gap-x-8 gap-y-2 pb-8 text-[0.95rem]">
           <p className="glide">© {site.name}</p>
-          <p className="glide">Photos from Unsplash</p>
+          <a href="/privacy" className="glide underline underline-offset-4">Privacy</a>
+          <p className="glide">Photos from Unsplash and Pexels</p>
         </div>
       </div>
     </footer>
