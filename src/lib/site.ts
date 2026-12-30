@@ -17,7 +17,7 @@ export const site = {
     "Emergency care day and night, outpatient clinics, surgery, scans and care for mothers and children.",
   whatsApp: "+91 00000 00001", // Opens the chat and receives bookings; never shown on the page. Include the country code.
   email: "hello@example.com",
-  address: ["123 Sample Street", "Your City 000000"],
+  address: ["24 Shanti Marg", "Gomti Nagar", "Lucknow 226010"],
   clinicHours: ["Mon to Sat", "09:00 to 18:00"],
   visiting: ["Every day", "16:00 to 20:00"],
 };

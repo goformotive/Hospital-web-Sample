@@ -27,7 +27,7 @@ export function SunriseHero() {
             className={`orbit orbit-${place}`}
             style={{ "--side": side, "--wait": photos.length - 1 - index } as React.CSSProperties}
           >
-            <Image src={image} alt={alt} preload={place !== "far"} sizes="(orientation: portrait) 60vw, 24rem" />
+            <Image src={image} alt={alt} preload={place !== "far"} sizes="(orientation: portrait) 60vw, 20vw" />
           </div>
         ))}
         <div className="hero-words">
