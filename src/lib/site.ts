@@ -50,13 +50,13 @@ export const floors: (Photo & { level: string; name: string; text: string })[] =
   { level: "5", name: "Mother and child", text: "Maternity and children's care.", image: child, position: "50% 38%" },
 ];
 
-// PLACEHOLDERS: the portraits are stock photos and the details are examples.
+// PLACEHOLDERS: the portraits are stock photos; the names and details are made up.
 // Replace them with real staff before launch. Portraits have transparent backgrounds.
 export const doctors = [
-  { name: "Dr First Name", role: "Heart care", floor: "2", days: "Mon to Thu", hours: "10:00 to 14:00", languages: "English, Hindi", degrees: "MBBS, MD, DM", years: 18, image: doctor1 },
-  { name: "Dr Second Name", role: "Mother and child", floor: "5", days: "Mon to Sat", hours: "09:00 to 13:00", languages: "English, Tamil", degrees: "MBBS, MS", years: 12, image: doctor2 },
-  { name: "Dr Third Name", role: "Emergency", floor: "G", days: "Tue to Sat", hours: "14:00 to 22:00", languages: "English, Hindi", degrees: "MBBS, MD", years: 9, image: doctor3 },
-  { name: "Dr Fourth Name", role: "Surgery", floor: "3", days: "Wed to Fri", hours: "11:00 to 16:00", languages: "English, Bengali", degrees: "MBBS, MS, MCh", years: 15, image: doctor4 },
+  { name: "Dr Rohit Srivastava", role: "Heart care", floor: "2", days: "Mon to Thu", hours: "10:00 to 14:00", languages: "English, Hindi", degrees: "MBBS, MD, DM", years: 18, image: doctor1 },
+  { name: "Dr Lakshmi Raman", role: "Mother and child", floor: "5", days: "Mon to Sat", hours: "09:00 to 13:00", languages: "English, Tamil", degrees: "MBBS, MS", years: 12, image: doctor2 },
+  { name: "Dr Nikhil Awasthi", role: "Emergency", floor: "G", days: "Tue to Sat", hours: "14:00 to 22:00", languages: "English, Hindi", degrees: "MBBS, MD", years: 9, image: doctor3 },
+  { name: "Dr Ananya Sen", role: "Surgery", floor: "3", days: "Wed to Fri", hours: "11:00 to 16:00", languages: "English, Bengali", degrees: "MBBS, MS, MCh", years: 15, image: doctor4 },
 ];
 
 // PLACEHOLDERS: these reviews and the rating are made up. Before launch, copy the real ones from the
